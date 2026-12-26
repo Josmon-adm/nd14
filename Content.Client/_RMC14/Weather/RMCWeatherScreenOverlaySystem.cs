@@ -24,6 +24,7 @@ public sealed partial class RMCWeatherScreenOverlaySystem : EntitySystem
     {
         base.Initialize();
         // The overlay reads replicated weather cycle state and Robust weather alpha client-side.
+        /* ND-edit
         _overlay.AddOverlay(new RMCWeatherFullscreenOverlay(
             EntityManager,
             _player,
@@ -33,6 +34,7 @@ public sealed partial class RMCWeatherScreenOverlaySystem : EntitySystem
             _lookup,
             _timing,
             _prototypes));
+        */
     }
 
     public override void Shutdown()
