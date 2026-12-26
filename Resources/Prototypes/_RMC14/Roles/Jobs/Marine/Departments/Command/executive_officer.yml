@@ -11,9 +11,6 @@
   - !type:RoleTimeRequirement
     role: CMJobSquadLeader
     time: 36000 # 10 hours
-  - !type:DepartmentTimeRequirement
-    department: CMMilitaryPolice
-    time: 18000 # 5 hours
   ranks:
     RMCRankCaptain: []
   weight: 5
