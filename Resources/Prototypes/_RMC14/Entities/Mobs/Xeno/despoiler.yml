@@ -135,3 +135,8 @@
     value: 0.7
   - type: RMCSurgeryXenoHeart
     item: RMCOrganXenoHeartT3
+# ND edit
+  - type: GuideHelp
+    guides:
+    - RMCGuideRoleDespoiler
+# ND edit end
