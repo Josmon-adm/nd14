@@ -156874,7 +156874,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 214.5,50.5
-- proto: RMCCrayonBlue
+- proto: CrayonBlue
   entities:
   - uid: 20882
     components:
