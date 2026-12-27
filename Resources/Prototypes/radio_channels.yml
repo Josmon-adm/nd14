@@ -30,7 +30,7 @@
 - type: radioChannel
   id: Medical
   name: chat-radio-medical
-  keycode: 'м'
+  keycode: 'z' # ND edit
   frequency: 1355
   color: "#57b8f0"
 
@@ -65,7 +65,7 @@
 - type: radioChannel
   id: Syndicate
   name: chat-radio-syndicate
-  keycode: 'т'
+  keycode: 'b' # ND edit
   frequency: 1213
   color: "#8f4a4b"
   longRange: true
@@ -108,7 +108,7 @@
 - type: radioChannel
   id: Mothership
   name: chat-radio-mothership
-  keycode: 'ч'
+  keycode: 'n' # ND edit
   frequency: 2003
   color: "#ff2222"
   # long range since I don't wanna make a special xenoborg telecomm server
