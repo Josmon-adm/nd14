@@ -5,9 +5,11 @@
   description: rmc-job-description-field-doctor
   playTimeTracker: RMCJobFieldDoctor
   requirements:
-  - !type:RoleTimeRequirement
-    role: CMJobDoctor
-    time: 36000 # 10 hours
+# ND start edit
+#  - !type:RoleTimeRequirement
+#    role: CMJobDoctor
+#    time: 36000 # 10 hours
+# ND end edit
   ranks:
     RMCRankSecondLT: []
   startingGear: CMGearFieldDoctor
@@ -23,7 +25,7 @@
     - type: Skills
       skills:
         RMCSkillEndurance: 1
-        RMCSkillFirearms: 0
+        RMCSkillFirearms: 1 # ND edit
         RMCSkillFireman: 1
         RMCSkillMedical: 3
         RMCSkillSurgery: 2
@@ -37,15 +39,18 @@
       background:
         sprite: /Textures/_RMC14/Interface/map_blips/UNMC/backgrounds.rsi
         state: background_officer
-  hidden: true # TODO RMC14
+# ND edit
+#  hidden: true # TODO RMC14
 
 - type: startingGear
   id: CMGearFieldDoctor
   equipment:
-    back: CMSatchelMarine
     jumpsuit: CMScrubsGreen
+    gloves: CMHandsLatex
     shoes: ClothingShoesColorWhite
     id: CMIDCardDoctor
+    ears: CMHeadsetMedical
+    belt: CMBeltMedicalFilled
 
 - type: entity
   parent: CMSpawnPointJobBase
