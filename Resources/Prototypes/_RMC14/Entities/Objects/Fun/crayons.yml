@@ -20,12 +20,20 @@
     heldPrefix: box
   - type: StorageFill
     contents:
-    - id: RMCCrayonRed
-    - id: RMCCrayonOrange
-    - id: RMCCrayonYellow
-    - id: RMCCrayonGreen
-    - id: RMCCrayonBlue
-    - id: RMCCrayonPurple
+# ND start edit
+#    - id: RMCCrayonRed
+#    - id: RMCCrayonOrange
+#    - id: RMCCrayonYellow
+#    - id: RMCCrayonGreen
+#    - id: RMCCrayonBlue
+#    - id: RMCCrayonPurple
+    - id: CrayonRed   
+    - id: CrayonOrange
+    - id: CrayonYellow
+    - id: CrayonGreen 
+    - id: CrayonBlue  
+    - id: CrayonPurple
+# ND end edit
   - type: ItemMapper
     mapLayers:
       red:
