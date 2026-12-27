@@ -1,0 +1,35 @@
+- type: entity
+  parent: CMGuidebookActionXenoBase
+  id: ND14GuidebookActionXenoDespoilerAcidBarrage
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+    state: acid_barrage
+
+- type: entity
+  parent: CMGuidebookActionXenoBase
+  id: ND14GuidebookActionXenoDespoilerCausticEmbrace
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+    state: caustic_embrace
+
+- type: entity
+  parent: CMGuidebookActionXenoBase
+  id: ND14GuidebookActionXenoDespoilerOozingWounds
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+    state: oozing_wounds
+    
+- type: entity
+  parent: CMGuidebookActionXenoBase
+  id: ND14GuidebookActionXenoDespoilerCatalyze
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Mobs/Xenonids/Despoiler/despoiler_ability_icons.rsi
+    state: catalyze
