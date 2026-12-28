@@ -17,6 +17,7 @@
     quickEquip: true
     slots:
     - suitStorage
+    - Back # ND edit
   - type: Gun
     fireRate: 0.83
     soundGunshot:
