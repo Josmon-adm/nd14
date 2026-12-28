@@ -5,12 +5,12 @@
   description: An AEGIS modern take on an all-time classic, combining close range firepower with long-term reliability. Requires a pump.
   components:
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi
+    sprite: _CM/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi # ND edit
     layers:
     - state: icon
       map: [ "enum.GunVisualLayers.Base" ]
   - type: Clothing
-    sprite: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi
+    sprite: _CM/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi # ND edit
   - type: Gun
     shotsPerBurst: 1
   - type: ShootUseDelay
@@ -74,11 +74,11 @@
       rmc-aslot-underbarrel: 0.25, -0.31
   - type: ItemCamouflage
     camouflageVariations:
-      Jungle: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/jungle.rsi
-      Desert: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi
-      Snow: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/snow.rsi
-      Classic: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/classic.rsi
-      Urban: _RMC14/Objects/Weapons/Guns/Shotguns/m42a2/urban.rsi
+      Jungle: _CM/Objects/Weapons/Guns/Shotguns/m42a2/jungle.rsi # ND edit
+      Desert: _CM/Objects/Weapons/Guns/Shotguns/m42a2/desert.rsi # ND edit
+      Snow: _CM/Objects/Weapons/Guns/Shotguns/m42a2/snow.rsi # ND edit
+      Classic: _CM/Objects/Weapons/Guns/Shotguns/m42a2/classic.rsi # ND edit
+      Urban: _CM/Objects/Weapons/Guns/Shotguns/m42a2/urban.rsi # ND edit
   - type: Tag
     tags:
     - RMCWeaponShotgunM42A2
