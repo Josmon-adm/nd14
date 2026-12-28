@@ -1222,6 +1222,11 @@
         - CMSynthGraft
         components:
         - CMSurgeryTool
+# ND start edit
+    - type: RMCStorageEjectHand
+      state: Open
+    - type: StoreAfterFailedInteract
+# ND end edit
     - type: FixedItemSizeStorage
   - type: Storage
     maxItemSize: Small
@@ -1251,6 +1256,11 @@
     #- Nanopaste
     - id: CMSurgicalLine
     - id: CMSynthGraft
+# ND start edit
+  - type: RMCStorageEjectHand
+    state: Open
+  - type: StoreAfterFailedInteract
+# ND end edit
 
 - type: entity
   parent: RMCWebbingSurgicalGreen
