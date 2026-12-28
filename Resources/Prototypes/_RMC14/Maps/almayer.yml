@@ -44,7 +44,10 @@
           #Medical
           CMCMO: [1, 1]
           CMDoctor: [6, 6]
-          CMNurse: [4, 6]
+# ND start edit
+          RMCFieldDoctor: [1, 1]
+#          CMNurse: [4, 6]
+# ND end edit
 #          CMResearcher: [2, 2]
 
           #Requisition

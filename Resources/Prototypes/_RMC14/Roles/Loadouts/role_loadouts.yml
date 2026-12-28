@@ -531,6 +531,33 @@
   - MiscellaneousRMC
   - MeleeWeaponsRMC
 
+# ND start edit
+- type: roleLoadout
+  id: JobRMCFieldDoctor
+  points: 7
+  groups:
+  - MarineBackpack
+  - HeadwearRMC
+  - EyewearRMC
+  - MasksRMC
+  - HelmetGarbsRMC
+  - AccessoriesRMC
+  - WatchesBasicRMC
+  - PaperworkRMC
+  - RecreationalRMC
+  - PlushiesRMC
+  - WeaponsRMC
+  - CannedDrinksRMC
+  - FlasksRMC
+  - FoodSweetsRMC
+  - FoodPackagedRMC
+  - FoodHealthyRMC
+  - RMCLoadoutGroupPins
+  - SmokablesRMC
+  - MiscellaneousRMC
+  - MeleeWeaponsRMC
+# ND end edit
+
 - type: roleLoadout
   id: JobCMFieldDoctor
   points: 7
