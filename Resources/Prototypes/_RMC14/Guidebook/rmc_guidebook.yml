@@ -377,6 +377,9 @@
   - RMCGuideRolePraetorian
   - RMCGuideRoleRavager
   - RMCGuideRoleBoiler
+# ND Edit
+  - RMCGuideRoleDespoiler
+# ND edit end
 
 - type: guideEntry
   parent: RMC
@@ -440,6 +443,15 @@
   priority: 4
   name: "Sapper Guide"
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideRoleSapper.xml"
+
+# ND Edit
+- type: guideEntry
+  parent: RMC
+  id: RMCGuideRoleDespoiler
+  priority: 1
+  name: "Despoiler Guide"
+  text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideRoleDespoiler.xml"
+# ND Edit end
 
 - type: guideEntry
   parent: RMC
