@@ -1,9 +1,9 @@
 - type: rank
   id: RMCRankCLFRebel
-  name: Rebel
-  prefix: REB.
+  name: Повстанец # nd edit
+  prefix: Повст. # nd edit
 
 - type: rank
   id: RMCRankCLFRebelCommander
-  name: Rebel Commander
-  prefix: REBC.
+  name: Командир Повстанцев # nd edit
+  prefix: Повст. Ком. # nd edit

@@ -1,48 +1,48 @@
 - type: rank
   id: RMCRankWeYaBodyguardTPPO
-  name: Trainee Personal Protection Officer
-  prefix: TPPO.
+  name: Телохранитель-Стажёр # nd edit
+  prefix: Стаж.-Тлхр. # nd edit
   paygrade: WY-SEC-1
   jobIcon: RMCJobIconExecutiveBodyguardTPPO
 
 - type: rank
   id: RMCRankWeYaBodyguardPPO
-  name: Personal Protection Officer
-  prefix: PPO.
+  name: Телохранитель # nd edit
+  prefix: Тлхр. # nd edit
   paygrade: WY-SEC-2
   jobIcon: RMCJobIconExecutiveBodyguard
 
 - type: rank
   id: RMCRankWeYaBodyguardPPS
-  name: Personal Protection Specialist
-  prefix: PPS.
+  name: Телохранитель-Специалист # nd edit
+  prefix: Спец.-Тлхр. # nd edit
   paygrade: WY-SEC-3
   jobIcon: RMCJobIconExecutiveBodyguardPPS
 
 - type: rank
   id: RMCRankWeYaBodyguardPPC
-  name: Personal Protection Coordinator
-  prefix: PPC.
+  name: Координатор Личной Безопасности # nd edit
+  prefix: Коорд. Без. # nd edit
   paygrade: WY-SEC-4
   jobIcon: RMCJobIconExecutiveBodyguardPPC
 
 - type: rank
   id: RMCRankWeYaBodyguardDPO
-  name: Directorate Protection Officer
-  prefix: DPO.
+  name: Сотрудник Охраны Директората # nd edit
+  prefix: Сот. Охр. Дир. # nd edit
   paygrade: WY-SEC-5
   jobIcon: RMCJobIconExecutiveBodyguardDPO
 
 - type: rank
   id: RMCRankWeYaBodyguardDPS
-  name: Directorate Protection Specialist
-  prefix: DPS.
+  name: Специалист Охраны Директората # nd edit
+  prefix: Спец. Охр. Дир. # nd edit
   paygrade: WY-SEC-6
   jobIcon: RMCJobIconExecutiveBodyguardDPS
 
 - type: rank
   id: RMCRankWeYaBodyguardDPC
-  name: Directorate Protection Coordinator
-  prefix: DPC.
+  name: Координатор Охраны Директората # nd edit
+  prefix: Коорд. Охр. Дир. # nd edit
   paygrade: WY-SEC-7
   jobIcon: RMCJobIconExecutiveBodyguardDPC

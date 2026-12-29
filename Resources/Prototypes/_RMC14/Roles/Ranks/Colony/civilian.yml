@@ -1,51 +1,51 @@
 ﻿- type: rank
   id: RMCRankCivilian
-  name: Civilian
-  prefix: Civ.
-  malePrefix: Mr.
-  femalePrefix: Ms.
+  name: Гражданский # nd edit
+  prefix: Гражд. # nd edit
+  malePrefix: Мр. # nd edit
+  femalePrefix: Мис. # nd edit
 
 - type: rank
   id: RMCRankCivilianNurse
-  name: Nurse
-  prefix: Nrs.
+  name: Интерн # nd edit
+  prefix: Инт. # nd edit
 
 - type: rank
   id: RMCRankCivilianDoctor
-  name: Doctor
-  prefix: Dr.
+  name: Врач # nd edit
+  prefix: Док. # nd edit
 
 - type: rank
   id: RMCRankCivilianAssistantProfessor
-  name: Assistant Professor
-  prefix: Asst. Prof.
+  name: Ассистент Профессора # nd edit
+  prefix: Асс. проф. # nd edit
 
 - type: rank
   id: RMCRankCivilianAssociateProfessor
-  name: Associate Professor
-  prefix: Assoc. Prof.
+  name: Доцент # nd edit
+  prefix: Доц. # nd edit
 
 - type: rank
   id: RMCRankCivilianProfessor
-  name: Professor
-  prefix: Prof.
+  name: Профессор # nd edit
+  prefix: Проф. # nd edit
 
 - type: rank
   id: RMCRankCivilianRegentsProfessor
-  name: Regents Professor
-  prefix: Regents Prof.
+  name: Почетный Профессор # nd edit
+  prefix: Почет. проф. # nd edit
 
 - type: rank
   id: RMCRankCivilianRepresentative
-  name: Representative
-  prefix: Rep.
+  name: Представитель # nd edit
+  prefix: Предс. # nd edit
 
 - type: rank
   id: RMCRankCivilianOfficer
-  name: Officer
-  prefix: Off.
+  name: Офицер # nd edit
+  prefix: Офиц. # nd edit
 
 - type: rank
   id: RMCRankCivilianSeniorOfficer
-  name: Senior Officer
-  prefix: Sr. Off.
+  name: Старший Офицер # nd edit
+  prefix: Ст. Офиц. # nd edit

@@ -1,26 +1,26 @@
 - type: rank
   id: RMCRankOperator
-  name: Operator
-  prefix: OPR.
+  name: Оператор # nd edit
+  prefix: Опер. # nd edit
 
 - type: rank
   id: RMCRankOperative
-  name: Operative
-  prefix: OPR.
+  name: Оперативник # nd edit
+  prefix: Опер. # nd edit
 
 - type: rank
   id: RMCRankSynthetic
-  name: Synthetic
-  prefix: Syn.
+  name: Синтетик # nd edit
+  prefix: Синт. # nd edit
   paygrade: E8
 
 - type: rank
   id: RMCRankSyntheticMG
-  name: Synthetic
-  prefix: Syn.
+  name: Синтетик # nd edit
+  prefix: Синт. # nd edit
   paygrade: E9
 
 - type: rank
   id: RMCRankSyntheticColonist
-  name: Synthetic
-  prefix: Syn.
+  name: Синтетик # nd edit
+  prefix: Синт. # nd edit

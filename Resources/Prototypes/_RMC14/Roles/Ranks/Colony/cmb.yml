@@ -4,70 +4,70 @@
 # Deputy
 - type: rank
   id: RMCRankCMBDeputy
-  name: Deputy
-  prefix: Dep.
-  paygrade: CMB
+  name: Заместитель # nd edit
+  prefix: Зам. # nd edit
+  paygrade: БКМ # nd edit
 
 - type: rank
   id: RMCRankCMBSeniorDeputy
-  name: Senior Deputy
-  prefix: Sr. Dep.
-  paygrade: CMB
+  name: Старший Заместитель # nd edit
+  prefix: Ст. Зам. # nd edit
+  paygrade: БКМ # nd edit
 
 # Corporal (Specialists/Very senior deputies)
 - type: rank
   id: RMCRankCMBCorporal
-  name: Corporal
-  prefix: Cpl.
-  paygrade: CMB
+  name: Капрал # nd edit
+  prefix: Капрал # nd edit
+  paygrade: БКМ # nd edit
 
 # Sergeant (Specialists)
 - type: rank
   id: RMCRankCMBSergeant
-  name: Sergeant
-  prefix: Sgt.
-  paygrade: CMB
+  name: Сержант # nd edit
+  prefix: Серж. # nd edit
+  paygrade: БКМ # nd edit
 
 # Lieutenant (Team Leaders)
 - type: rank
   id: RMCRankCMBLieutenant
-  name: Lieutenant
-  prefix: Lt.
-  paygrade: CMB
+  name: Лейтенант # nd edit
+  prefix: Лейт. # nd edit
+  paygrade: БКМ # nd edit
 
 # Captain (Marshal)
 - type: rank
   id: RMCRankCMBMarshal
-  name: Captain
-  prefix: Capt.
-  paygrade: CMB
+  name: Капитан # nd edit
+  prefix: Капитан # nd edit
+  paygrade: БКМ # nd edit
 
 # Detective
 - type: rank
   id: RMCRankCMBDetective
-  name: Detective
-  prefix: Det.
-  paygrade: CMB
+  name: Детектив # nd edit
+  prefix: Дек. # nd edit
+  paygrade: БКМ # nd edit
 
 # ICB ranks
 - type: rank
   id: RMCRankCMBSWATMarksman
-  name: CMB SWAT Marksman
-  prefix: Mark.
+  name: Стрелок Спецназа БКМ # nd edit
+  prefix: Стр. Спец. # nd edit
 
 - type: rank
   id: RMCRankICBAgent
-  name: Interstellar Commerce Bureau Agent
-  prefix: Agent
+  name: Агент Межзвездного Бюро Торговли # nd edit
+  prefix: Агент # nd edit
 
 - type: rank
   id: RMCRankICBCorporateLiaison
-  name: Interstellar Commerce Bureau Corporate Liaison
-  prefix: ICB Rep.
-  paygrade: ICBL
+  name: Корпоративный Связной Межзвездного Бюро Торговли # nd edit
+  prefix: МБТ Пред. # nd edit
+  paygrade: МБТКС # nd edit
 
 - type: rank
   id: RMCRankIHROObserver
-  name: Interstellar Life Rights Observer
-  prefix: "Obsv."
-  paygrade: ILRO
+  name: Межзвездный Наблюдатель за Правами Человека # nd edit
+  prefix: Нблд. # nd edit
+  paygrade: МНПЧ # nd edit
