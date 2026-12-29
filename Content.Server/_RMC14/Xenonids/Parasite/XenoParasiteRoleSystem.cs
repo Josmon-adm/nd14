@@ -179,11 +179,13 @@ public sealed partial class XenoEggRoleSystem : EntitySystem
         var timeSinceDeath = _gameTiming.RealTime.Subtract(ghostComp.TimeOfDeath);
 
         // Must have been dead for 3 minutes
-        if (timeSinceDeath < TimeSpan.FromMinutes(3))
+        /// ND14 edit | Before 180 (3 minutes) 
+        if (timeSinceDeath < TimeSpan.FromSeconds(10))
         {
-            _popup.PopupEntity(Loc.GetString("rmc-xeno-egg-ghost-need-time", ("seconds", 180 - (int)timeSinceDeath.TotalSeconds)), user, user, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("rmc-xeno-egg-ghost-need-time", ("seconds", 10 - (int)timeSinceDeath.TotalSeconds)), user, user, PopupType.MediumCaution);
             return false;
         }
+        /// ND14 edit | Before 180 
 
         return true;
     }

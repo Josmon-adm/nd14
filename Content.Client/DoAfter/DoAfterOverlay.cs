@@ -4,6 +4,8 @@ using Content.Shared.DoAfter;
 using Content.Client.UserInterface.Systems;
 using Content.Shared._RMC14.Stealth;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Leap;
+using Content.Shared._RMC14.Xenonids.Parasite;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -120,6 +122,15 @@ public sealed class DoAfterOverlay : Overlay
 
             foreach (var doAfter in comp.DoAfters.Values)
             {
+                /// ND14 edit: Parasite leap progress is visible only to the parasite and other xenos.
+                if (doAfter.Args.Event is XenoLeapDoAfterEvent &&
+                    _entManager.HasComponent<XenoParasiteComponent>(uid) &&
+                    uid != localEnt &&
+                    !_entManager.HasComponent<XenoComponent>(localEnt))
+                {
+                    continue;
+                } /// ND14 edit:
+
                 // Hide some DoAfters from other players for stealthy actions (ie: thieving gloves)
                 var alpha = 1f;
                 if (doAfter.Args.Hidden || isInContainer)

@@ -18,7 +18,7 @@ public sealed partial class XenoParasiteComponent : Component
     public TimeSpan ParalyzeTime = TimeSpan.FromMinutes(1.5);
 
     [DataField, AutoNetworkedField]
-    public float InfectRange = 1.5f;
+    public float InfectRange = 2.5f; /// ND14 edit | Before 1.5f
 
     [DataField, AutoNetworkedField]
     public EntityUid? InfectedVictim;
