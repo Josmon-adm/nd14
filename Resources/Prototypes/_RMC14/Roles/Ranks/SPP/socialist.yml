@@ -2,149 +2,149 @@
 
 - type: rank
   id: RMCRankSPPMlts
-  name: Militsioner
-  prefix: Milit.
-  paygrade: MLTS
+  name: Милиционер # nd edit
+  prefix: Милиц. # nd edit
+  paygrade: МЛЦ # nd edit
 
 - type: rank
   id: RMCRankSPPSMlts
-  name: Starshiy Militsioner
-  prefix: St. Mlts.
-  paygrade: SMLTS
+  name: Старший Милиционер # nd edit
+  prefix: Ст. Милиц. # nd edit
+  paygrade: СМЛЦ # nd edit
 
 - type: rank
   id: RMCRankSPPStrsh
-  name: Starshina
-  prefix: Strsh.
-  paygrade: STRSH
+  name: Старшина # nd edit
+  prefix: Стрш. # nd edit
+  paygrade: СТРШ # nd edit
 
 - type: rank
   id: RMCRankSPPSynthetic
-  name: Synthetic
-  prefix: Syn.
+  name: Синтетик # nd edit
+  prefix: Синт. # nd edit
 
 # Military
 
 - type: rank
   id: RMCRankSPPRyadovoy
-  name: Ryadovoy
-  prefix: Rya.
+  name: Рядовой # nd edit
+  prefix: Ряд. # nd edit
   paygrade: E1
 
 - type: rank
   id: RMCRankSPPEfreitor
-  name: Efreitor
-  prefix: Efr.
+  name: Ефрейтор # nd edit
+  prefix: Ефр. # nd edit
   paygrade: E2
 
 - type: rank
   id: RMCRankSPPMladshiySerzhant
-  name: Mladshiy Serzhant
-  prefix: MSzht.
+  name: Младший Сержант # nd edit
+  prefix: Мл. Серж. # nd edit
   paygrade: E3
 
 - type: rank
   id: RMCRankSPPSerzhant
-  name: Serzhant
-  prefix: Sgt.
+  name: Сержант # nd edit
+  prefix: Серж. # nd edit
   paygrade: E4
 
 - type: rank
   id: RMCRankSPPStarshiySerzhant
-  name: Starshiy Serzhant
-  prefix: SSgt.
+  name: Старший Сержант # nd edit
+  prefix: Ст. Серж. # nd edit
   paygrade: E5
 
 - type: rank
   id: RMCRankSPPStarshyna
-  name: Starshyna
-  prefix: StS.
+  name: Старшина # nd edit
+  prefix: Стар. # nd edit
   paygrade: E6
 
 - type: rank
   id: RMCRankSPPWarrantOfficer
-  name: Praporshchik
-  prefix: Prs.
+  name: Прапорщик # nd edit
+  prefix: Прапор. # nd edit
   paygrade: W1
 
 # THE RANKS BELOW ARE USED FOR THE SPP DEATHSQUAD, PLEASE DON'T USE THEM FOR ANYTHING ELSE
 
 - type: rank
   id: RMCRankSPPJuniorKommando
-  name: Junior Kommando
-  prefix: JKdo.
+  name: Младший Коммандос # nd edit
+  prefix: Мл. Кдо. # nd edit
   paygrade: E7
 
 - type: rank
   id: RMCRankSPP2ndKommando
-  name: 2nd Kommando
-  prefix: 2ndKdo.
+  name: Коммандос Второго Класса # nd edit
+  prefix: Кдо. 2-го Кл. # nd edit
   paygrade: E8
 
 - type: rank
   id: RMCRankSPP1stKommando
-  name: 1st Kommando
-  prefix: 1stKdo.
+  name: Коммандос Первого Класса # nd edit
+  prefix: Кдо. 1-го Кл. # nd edit
   paygrade: E9
 
 # THE RANKS ABOVE ARE USED FOR THE SPP DEATHSQUAD, PLEASE DON'T USE THEM FOR ANYTHING ELSE
 
 - type: rank
   id: RMCRankSPPMladshiyLeytenant
-  name: Mladshiy Leytenant
-  prefix: MsLt.
+  name: Младший Лейтенант # nd edit
+  prefix: Мл. Лейт. # nd edit
   paygrade: O1
 
 - type: rank
   id: RMCRankSPPStarshiyLeytenant
-  name: Starshiy Leytenant
-  prefix: SrLt.
+  name: Старший Лейтенант # nd edit
+  prefix: Ст. Лейт. # nd edit
   paygrade: O2
 
 - type: rank
   id: RMCRankSPPKapitan
-  name: Kapitan
-  prefix: Kpt.
+  name: Капитан # nd edit
+  prefix: Капитан # nd edit
   paygrade: O3
 
 - type: rank
   id: RMCRankSPPMayjor
-  name: Mayjor
-  prefix: May.
+  name: Майор # nd edit
+  prefix: Майор # nd edit
   paygrade: O4
 
 - type: rank
   id: RMCRankSPPPodpolkovnik
-  name: Podpolkovnik
-  prefix: Pdk.
+  name: Подполковник # nd edit
+  prefix: Подполк. # nd edit
   paygrade: O5
 
 - type: rank
   id: RMCRankSPPPolkovnik
-  name: Polkovnik
-  prefix: Plk.
+  name: Полковник # nd edit
+  prefix: Полк. # nd edit
   paygrade: O6
 
 - type: rank
   id: RMCRankSPPGeneralMayjor
-  name: General Mayjor
-  prefix: GenMay.
+  name: Генерал-Майор # nd edit
+  prefix: Ген.-Майор # nd edit
   paygrade: O7
 
 - type: rank
   id: RMCRankSPPGeneralLeytenant
-  name: General Leytenant
-  prefix: GenLt.
+  name: Генерал-Лейтенант # nd edit
+  prefix: Ген.-Лейт. # nd edit
   paygrade: O8
 
 - type: rank
   id: RMCRankSPPGeneralPolkovnik
-  name: General Polkovnik
-  prefix: GenPlk.
+  name: Генерал-Полковник # nd edit
+  prefix: Ген.-Полк. # nd edit
   paygrade: O9
 
 - type: rank
   id: RMCRankSPPGeneralArmii
-  name: General Armii
-  prefix: GenArm.
+  name: Генерал Армии # nd edit
+  prefix: Ген. Армии # nd edit
   paygrade: O10

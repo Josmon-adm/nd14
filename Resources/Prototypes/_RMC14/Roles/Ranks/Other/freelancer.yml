@@ -1,47 +1,47 @@
 - type: rank
   id: RMCRankFLFreelancer
-  name: Mercenary
-  prefix: Merc.
-  paygrade: FL-S
+  name: Наемник # nd edit
+  prefix: Наем. # nd edit
+  paygrade: ФЛ-Н # nd edit
 
 - type: rank
   id: RMCRankFLMedic
-  name: Medic
-  prefix: Med.
-  paygrade: FL-M
+  name: Медик # nd edit
+  prefix: Мед. # nd edit
+  paygrade: ФЛ-М # nd edit
 
 - type: rank
   id: RMCRankFLLeader
-  name: Leader
-  prefix: Warlord
-  paygrade: FL-WL
+  name: Лидер # nd edit
+  prefix: Варлорд # nd edit
+  paygrade: ФЛ-Л # nd edit
 
 - type: rank
   id: RMCRankFLEliteFreelancer
-  name: Elite
-  prefix: Merc.
-  paygrade: EFL-S
+  name: Элита # nd edit
+  prefix: Наем. # nd edit
+  paygrade: ЭФЛ-Н # nd edit
 
 - type: rank
   id: RMCRankFLEliteHeavy
-  name: Elite Heavy
-  prefix: Hvy.
-  paygrade: EFL-H
+  name: Элитный Пулеметчик # nd edit
+  prefix: Пул. # nd edit
+  paygrade: ЭФЛ-П # nd edit
 
 - type: rank
   id: RMCRankFLEliteEngineer
-  name: Elite Engineer
-  prefix: Eng.
-  paygrade: EFL-E
+  name: Элитный Инженер # nd edit
+  prefix: Инж. # nd edit
+  paygrade: ЭФЛ-И # nd edit
 
 - type: rank
   id: RMCRankFLEliteMedic
-  name: Elite Medic
-  prefix: Med.
-  paygrade: EFL-M
+  name: Элитный Медик # nd edit
+  prefix: Мед. # nd edit
+  paygrade: ЭФЛ-М # nd edit
 
 - type: rank
   id: RMCRankFLEliteLeader
-  name: Elite Leader
-  prefix: Warlord
-  paygrade: EFL-TL
+  name: Элитный Лидер # nd edit
+  prefix: Варлорд # nd edit
+  paygrade: ЭФЛ-Л # nd edit

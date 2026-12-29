@@ -1,17 +1,17 @@
 - type: rank
   id: RMCRankWeYaCommando
-  name: Corporate Commando
-  prefix: OPR.
+  name: Корпоративный Коммандос # nd edit
+  prefix: Опер. # nd edit
   paygrade: WY-COM
 
 - type: rank
   id: RMCRankWeYaCommandoLeader
-  name: Corporate Commando Leader
-  prefix: TML.
+  name: Лидер Корпоративных Коммандос # nd edit
+  prefix: Лид. # nd edit
   paygrade: WY-COMLD
 
 - type: rank
   id: RMCRankWeYaCommandoGunner
-  name: Corporate Commando Gunner
-  prefix: GNR.
+  name: Пулемётчик Корпоративных Коммандос # nd edit
+  prefix: Пул. # nd edit
   paygrade: WY-GUN

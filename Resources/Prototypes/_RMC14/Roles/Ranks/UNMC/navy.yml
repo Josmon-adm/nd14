@@ -18,19 +18,19 @@
 
 - type: rank
   id: RMCRankNavyPettyOfficer3rdClass
-  name: Петти-Офицер третьего класса # ND edit
+  name: Петти-Офицер Третьего Класса # ND edit
   prefix: ПО3. # ND edit
   paygrade: E4
 
 - type: rank
   id: RMCRankNavyPettyOfficer2ndClass
-  name: Петти-Офицер второго класса # ND edit
+  name: Петти-Офицер Второго Класса # ND edit
   prefix: ПО2. # ND edit
   paygrade: E5
 
 - type: rank
   id: RMCRankNavyPettyOfficer1stClass
-  name: Петти-Офицер первого класса # ND edit
+  name: Петти-Офицер Первого Класса # ND edit
   prefix: ПО1. # ND edit
   paygrade: E6
 

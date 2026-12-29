@@ -2,40 +2,40 @@
 
 - type: rank
   id: RMCRankSPPPoliticalKommissar
-  name: Political Kommissar
-  prefix: Kom.
+  name: Политический Комиссар # nd edit
+  prefix: Комис. # nd edit
   paygrade: P2
 
 - type: rank
   id: RMCRankSPPPoliticalBattalionKommissar
-  name: Battalion Kommissar
-  prefix: Batt. Kom.
+  name: Батальонный Комиссар # nd edit
+  prefix: Бат. Комис. # nd edit
   paygrade: P3
 
 - type: rank
   id: RMCRankSPPPoliticalSrBattalionKommissar
-  name: Senior Battalion Kommissar
-  prefix: Sr. Batt. Kom.
+  name: Старший Батальонный Комиссар # nd edit
+  prefix: Ст. Бат. Комис. # nd edit
   paygrade: P4
 
 - type: rank
   id: RMCRankSPPPoliticalRegimentalKommissar
-  name: Regimental Kommissar
-  prefix: Reg. Kom.
+  name: Полковой Комиссар # nd edit
+  prefix: Полк. Комис. # nd edit
   paygrade: P5
 
 - type: rank
   id: RMCRankSPPPoliticalBrigadeKommissar
-  name: Brigade Kommissar
-  prefix: Brig. Kom.
+  name: Бригадный Комиссар # nd edit
+  prefix: Бриг. Комис. # nd edit
   paygrade: P6
 
 #Above ranks could be seen regularly, rank below is political Kommisar High-comm equivelant, think Bgen or MajorGen.
 
 - type: rank
   id: RMCRankSPPPoliticalDivisionKommissar
-  name: Division Kommissar
-  prefix: Div. Kom.
+  name: Дивизионный Комиссар # nd edit
+  prefix: Див. Комис. # nd edit
   paygrade: P7
 
 #-

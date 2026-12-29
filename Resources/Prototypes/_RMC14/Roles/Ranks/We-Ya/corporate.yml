@@ -1,116 +1,116 @@
 - type: rank
   id: RMCRankWeYaTrainee
-  name: Trainee
-  prefix: Trn.
+  name: Стажёр # nd edit
+  prefix: Стаж. # nd edit
   paygrade: WYC1
   jobIcon: RMCJobIconWeYaTrainee
 
 - type: rank
   id: RMCRankWeYaJuniorExecutive
-  name: Junior Executive
-  prefix: Jr. Exec.
+  name: Младший Руководитель # nd edit
+  prefix: Мл. Рук. # nd edit
   paygrade: WYC2
   jobIcon: RMCJobIconExecJunior
 
 - type: rank
   id: RMCRankWeYaExecutive
-  name: Executive
-  prefix: Exec.
+  name: Руководитель # nd edit
+  prefix: Рук. # nd edit
   paygrade: WYC3
   jobIcon: CMJobIconLiaison
 
 - type: rank
   id: RMCRankWeYaSeniorExecutive
-  name: Senior Executive
-  prefix: Sr. Exec.
+  name: Старший Руководитель # nd edit
+  prefix: Ст. Рук. # nd edit
   paygrade: WYC4
   jobIcon: RMCJobIconExecSenior
 
 - type: rank
   id: RMCRankWeYaExecutiveSpecialist
-  name: Executive Specialist
-  prefix: Exec. Spc.
+  name: Исполнительный Специалист # nd edit
+  prefix: Исп. Спец. # nd edit
   paygrade: WYC5
   jobIcon: CMJobIconExecSpec
 
 - type: rank
   id: RMCRankWeYaExecutiveSupervisor
-  name: Executive Supervisor
-  prefix: Exec. Spvsr.
+  name: Исполнительный Супервайзер # nd edit
+  prefix: Исп. Спвайз. # nd edit
   paygrade: WYC6
   jobIcon: CMJobIconExecSuper
 
 - type: rank
   id: RMCRankWeYaAssistantManager
-  name: Assistant Manager
-  prefix: Assis. Mng.
+  name: Ассистент Менеджера # nd edit
+  prefix: Ассист. Мндж. # nd edit
   paygrade: WYC7
   jobIcon: CMJobIconExecAssMan
 
 - type: rank
   id: RMCRankWeYaDivisionManager
-  name: Division Manager
-  prefix: Div. Mng.
+  name: Менеджер Подразделения # nd edit
+  prefix: Подр. Мндж. # nd edit
   paygrade: WYC8
   jobIcon: CMJobIconExecDivMan
 
 - type: rank
   id: RMCRankWeYaChiefExecutive
-  name: Chief Executive
-  prefix: Chief. Exec.
+  name: Главный Руководитель # nd edit
+  prefix: Гл. Рук. # nd edit
   paygrade: WYC9
   jobIcon: CMJobIconExecChief
 
 - type: rank
   id: RMCRankWeYaDeputyDirector
-  name: Deputy Director
-  prefix: Dep. Director
+  name: Заместитель Директора # nd edit
+  prefix: Зам. Директор # nd edit
   paygrade: WYC10
   jobIcon: CMJobIconDepDirector
 
 - type: rank
   id: RMCRankWeYaDirector
-  name: Director
-  prefix: Director
+  name: Директор # nd edit
+  prefix: Директор # nd edit
   paygrade: WYC11
   jobIcon: CMJobIconDirector
 
 # Lawyers
 - type: rank
   id: RMCRankWeYaLegalSpecialist
-  name: Legal Specialist
-  prefix: Legal Spc.
+  name: Юридический Специалист # nd edit
+  prefix: Юр. Спец. # nd edit 
   paygrade: WYC5
 
 - type: rank
   id: RMCRankWeYaLegalSupervisor
-  name: Legal Supervisor
-  prefix: Legal Spvsr.
+  name: Юридический Супервайзер # nd edit
+  prefix: Юр. Спвайз. # nd edit
   paygrade: WYC6
 
 # Pilots
 - type: rank
   id: RMCRankWeYaPilotOfficer
-  name: Captain
-  prefix: Capt
+  name: Капитан # nd edit
+  prefix: Капитан # nd edit
   paygrade: WYPO2
 
 # Synthetics
 # A/N: probably not particularly useful, but I want some variety
 - type: rank
   id: RMCRankWeYaUtilitySynth # Simple labor synths (drivers, cargo haulers, repairmen)
-  name: Utility Synthetic
-  prefix: U. Syn.
+  name: Вспомогательный синтетик # nd edit
+  prefix: Всп. син. # nd edit
   paygrade: WYS1
 
 - type: rank
   id: RMCRankWeYaAssistantSynth # Secretaries, data entry, analysis, PR, etc.
-  name: Assistant Synthetic
-  prefix: Assis. Syn.
+  name: Ассистент-синтетик # nd edit
+  prefix: Асс. син. # nd edit
   paygrade: WYS2
 
 - type: rank
   id: RMCRankWeYaAdministrativeSynth # Project managers, directors, overseers (with organic oversight obv)
-  name: Administrative Synthetic
-  prefix: Adm. Syn.
+  name: Административный синтетик # nd edit
+  prefix: Адм. син. # nd edit
   paygrade: WYS3

@@ -1,76 +1,76 @@
 - type: rank
   id: RMCRankHalcyonTrainee
-  name: Trainee
-  prefix: Trn.
+  name: Стажёр # nd edit
+  prefix: Стаж. # nd edit
   paygrade: HC1
   jobIcon: RMCJobIconHalcyonTrainee
 
 - type: rank
   id: RMCRankHalcyonJuniorExecutive
-  name: Junior Executive
-  prefix: Jr. Exec.
+  name: Младший Руководитель # nd edit
+  prefix: Мл. Рук. # nd edit
   paygrade: HC2
   jobIcon: RMCJobIconHalcyonJuniorExecutive
 
 - type: rank
   id: RMCRankHalcyonExecutive
-  name: Executive
-  prefix: Exec.
+  name: Руководитель # nd edit
+  prefix: Рук. # nd edit
   paygrade: HC3
   jobIcon: RMCJobIconHalcyonExecutive
 
 - type: rank
   id: RMCRankHalcyonSeniorExecutive
-  name: Senior Executive
-  prefix: Sr. Exec.
+  name: Старший Руководитель # nd edit
+  prefix: Ст. Рук. # nd edit
   paygrade: HC4
   jobIcon: RMCJobIconHalcyonSeniorExecutive
 
 - type: rank
   id: RMCRankHalcyonExecutiveSpecialist
-  name: Executive Specialist
-  prefix: Exec. Spc.
+  name: Исполнительный Специалист # nd edit
+  prefix: Исп. Спец. # nd edit
   paygrade: HC5
   jobIcon: RMCJobIconHalcyonExecutiveSpecialist
 
 - type: rank
   id: RMCRankHalcyonExecutiveSupervisor
-  name: Executive Supervisor
-  prefix: Exec. Spvsr.
+  name: Исполнительный Супервайзер # nd edit
+  prefix: Исп. Спвайз. # nd edit
   paygrade: HC6
   jobIcon: CMJobIconHalcyonExecutiveSupervisor
 
 - type: rank
   id: RMCRankHalcyonAssistantManager
-  name: Assistant Manager
-  prefix: Assis. Mng.
+  name: Ассистент Менеджера # nd edit
+  prefix: Ассист. Мндж. # nd edit
   paygrade: HC7
   jobIcon: CMJobIconHalcyonAssistantManager
 
 - type: rank
   id: RMCRankHalcyonDivisionManager
-  name: Division Manager
-  prefix: Div. Mng.
+  name: Менеджер Подразделения # nd edit
+  prefix: Подр. Мндж. # nd edit
   paygrade: HC8
   jobIcon: CMJobIconHalcyonDivisionManager
 
 - type: rank
   id: RMCRankHalcyonChiefExecutive
-  name: Chief Executive
-  prefix: Chief. Exec.
+  name: Главный Руководитель # nd edit
+  prefix: Гл. Рук. # nd edit
   paygrade: HC9
   jobIcon: CMJobIconHalcyonChiefExecutive
 
 - type: rank
   id: RMCRankHalcyonDeputyDirector
-  name: Deputy Director
-  prefix: Dep. Director
+  name: Заместитель Директора # nd edit
+  prefix: Зам. Директор # nd edit
   paygrade: HC10
   jobIcon: CMJobIconHalcyonDeputyDirector
 
 - type: rank
   id: RMCRankHalcyonDirector
-  name: Director
-  prefix: Director
+  name: Директор # nd edit
+  prefix: Директор # nd edit
   paygrade: HC11
   jobIcon: CMJobIconHalcyonDirector

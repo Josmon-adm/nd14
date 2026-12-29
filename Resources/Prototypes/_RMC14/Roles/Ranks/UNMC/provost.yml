@@ -29,15 +29,15 @@
 # Whitelisted
 - type: rank
   id: RMCRankProvostInspector
-  name: Инспектор военной полиции # ND edit
+  name: Инспектор Военной Полиции # ND edit
   prefix: Инсп. ВП # ND edit
   paygrade: O4
 
 # Fax responder
 - type: rank
   id: RMCRankProvostCommunicationsOfficer
-  name: Офицер связи # ND edit
-  prefix: Офиц. связи # ND edit
+  name: Офицер Связи # ND edit
+  prefix: Офиц. Связи # ND edit
   paygrade: O2
 
 - type: rank

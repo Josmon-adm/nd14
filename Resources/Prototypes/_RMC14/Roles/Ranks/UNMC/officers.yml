@@ -1,7 +1,7 @@
 - type: rank
   id: RMCRankMajorGeneral
-  name: Генерал Майор # ND edit
-  prefix: Ген. Майор # ND edit
+  name: Генерал-Майор # ND edit
+  prefix: Ген.-Майор # ND edit
   paygrade: O8
 
 - type: rank
@@ -49,18 +49,18 @@
 - type: rank
   id: RMCRankChiefWarrantOfficer
   name: Старший Уорент-Офицер # ND edit
-  prefix: Ст. Уор. Оф. # ND edit
+  prefix: Ст. Уор.-Оф. # ND edit
   paygrade: O0-2
 
 - type: rank
   id: RMCRankWarrantOfficer
   name: Уоррент-Офицер # ND edit
-  prefix: Уор. Оф. # ND edit
+  prefix: Уор.-Оф. # ND edit
   paygrade: O0-1
 
 - type: rank
   id: RMCRankWarrantOfficerDCCRankUp
   name: Уоррент-Офицер # ND edit
-  prefix: Уор. Оф. # ND edit
+  prefix: Уор.-Оф. # ND edit
   paygrade: O0-1
   jobIcon: RMCJobIconDCCRankUpWO

@@ -2,46 +2,46 @@
 
 - type: rank
   id: RMCRankTSEPAConstable
-  name: Constable
-  prefix: Cst.
+  name: Констебль # nd edit
+  prefix: Кстб. # nd edit
 
 - type: rank
   id: RMCRankTSEPASeniorConstable
-  name: Senior Constable
-  prefix: Sr. Cst.
+  name: Старший Констебль # nd edit
+  prefix: Ст. Кстб. # nd edit
 
 - type: rank
   id: RMCRankTSEPAMarksman
-  name: Marksman
-  prefix: Mark.
+  name: Стрелок # nd edit
+  prefix: Стр. # nd edit
 
 - type: rank
   id: RMCRankTSEPASergeant
-  name: Sergeant
-  prefix: Sgt.
+  name: Сержант # nd edit
+  prefix: Серж. # nd edit
 
 - type: rank
   id: RMCRankTSEPAInspector
-  name: Inspector
-  prefix: Insp.
+  name: Инспектор # nd edit
+  prefix: Инсп. # nd edit
 
 - type: rank
   id: RMCRankTSEPAChiefInspector
-  name: Chief Inspector
-  prefix: Ch. Insp.
+  name: Главный Инспектор # nd edit
+  prefix: Гл. Инсп. # nd edit
 
 - type: rank
   id: RMCRankTSEPACommander
-  name: Commander
-  prefix: Cmdr.
+  name: Коммандер # nd edit
+  prefix: Кмдр. # nd edit
 
 - type: rank
   id: RMCRankTSEPADeputyCommissioner
-  name: Deputy Commissioner
-  prefix: Dep. Com.
+  name: Заместитель Комиссара # nd edit
+  prefix: Зам. Комис. # nd edit
 
 - type: rank
   id: RMCRankTSEPACommissioner
-  name: Commissioner
-  prefix: Com.
+  name: Комиссар # nd edit
+  prefix: Комис. # nd edit
 
