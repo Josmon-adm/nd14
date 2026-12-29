@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Numerics;
 using Content.Shared._RMC14.Barricade.Components;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
@@ -9,9 +8,9 @@ using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Leap;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Physics;
@@ -26,9 +25,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._RMC14.Xenonids.Lunge;
@@ -65,13 +62,15 @@ public sealed partial class XenoLungeSystem : EntitySystem
         SubscribeLocalEvent<XenoLungeComponent, MeleeAttackAttemptEvent>(OnAttackAttempt);
 
         SubscribeLocalEvent<XenoActiveLungeComponent, ThrowDoHitEvent>(OnXenoLungeHit);
-        SubscribeLocalEvent<XenoActiveLungeComponent, PreventCollideEvent>(OnXenoLungePreventCollision);
         SubscribeLocalEvent<XenoActiveLungeComponent, LandEvent>(OnXenoLungeLand);
 
         SubscribeLocalEvent<RMCLungeProtectionComponent, XenoLungeHitAttempt>(OnXenoLungeHitAttempt);
 
         SubscribeLocalEvent<XenoLungeStunnedComponent, PullStoppedMessage>(OnXenoLungeStunnedPullStopped);
+
         SubscribeLocalEvent<XenoLungeBarbedKnockbackEvent>(XenoLungeBarbedKnockbackEvent);
+
+        // ND edit: Removed PreventCollideEvent subscription.
     }
 
     private void OnPredictedHit(XenoLungePredictedHitEvent msg, EntitySessionEventArgs args)
@@ -122,32 +121,37 @@ public sealed partial class XenoLungeSystem : EntitySystem
         var origin = _transform.GetMapCoordinates(xeno);
         var targetCoords = _rmcLagCompensation.GetCoordinates(target, xeno);
         var targetMapCoordinates = _transform.ToMapCoordinates(targetCoords);
-        var active = EnsureComp<XenoActiveLungeComponent>(xeno);
+
         var diff = targetMapCoordinates.Position - origin.Position;
         var targetDistance = diff.Length();
         var direction = diff.Normalized();
+
+        diff = direction * xeno.Comp.Range;
+
         MapCoordinates? barbedBarricadeStopPosition = null;
         RayCastResults? nearestBarbedHit = null;
-        diff = direction * xeno.Comp.Range;
 
         if (_net.IsServer)
         {
             var results = _physics.IntersectRay(
                 origin.MapId,
-                new CollisionRay(origin.Position, direction, (int)CollisionGroup.BarbedBarricade),
+                new CollisionRay(origin.Position, direction, (int) CollisionGroup.BarbedBarricade),
                 diff.Length(),
                 xeno.Owner,
                 false
             );
+
             foreach (var result in results)
             {
                 if (!HasComp<BarricadeComponent>(result.HitEntity) ||
                     !TryComp(result.HitEntity, out BarbedComponent? barbed) ||
                     !barbed.IsBarbed)
                     continue;
+
                 nearestBarbedHit = result;
                 break;
             }
+
             if (nearestBarbedHit != null)
             {
                 barbedBarricadeStopPosition = new MapCoordinates(
@@ -157,6 +161,8 @@ public sealed partial class XenoLungeSystem : EntitySystem
             }
         }
 
+        var active = EnsureComp<XenoActiveLungeComponent>(xeno);
+
         active.BarbedBarricadeStopPosition = barbedBarricadeStopPosition;
         active.Origin = origin;
         active.Charge = diff;
@@ -165,18 +171,24 @@ public sealed partial class XenoLungeSystem : EntitySystem
         active.Range = xeno.Comp.Range;
         active.StunTime = xeno.Comp.StunTime;
         active.LungeHasBeenBlockedByBarbedBarricade = false;
-        if (nearestBarbedHit.HasValue)
-            active.DistanceBetweenBarbedBarricadeAndTarget = targetDistance - nearestBarbedHit.Value.Distance;
+
+        // ND edit
+        active.DistanceBetweenBarbedBarricadeAndTarget = nearestBarbedHit.HasValue
+            ? targetDistance - nearestBarbedHit.Value.Distance
+            : 0f;
+
         active.BarbedBarricade = nearestBarbedHit?.HitEntity;
+
         Dirty(xeno);
 
         _rmcObstacleSlamming.MakeImmune(xeno, 0.5f);
-        _throwing.TryThrow(xeno, diff, 30, animated: false, compensateFriction: true);
+
+        // ND edit
+        _throwing.TryThrow(xeno, diff, 30, animated: false);
 
         if (!_physicsQuery.TryGetComponent(xeno, out var physics))
             return;
 
-        // Handle close-range or same-tile lunges
         foreach (var ent in _physics.GetContactingEntities(xeno.Owner, physics))
         {
             if (ent != target)
@@ -190,6 +202,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
     private void OnAttackAttempt(Entity<XenoLungeComponent> ent, ref MeleeAttackAttemptEvent args)
     {
         var netAttacker = GetNetEntity(ent);
+
         if (!TryComp(GetEntity(args.Target), out XenoLungeStunnedComponent? stunned) ||
             netAttacker != stunned.Stunner)
         {
@@ -213,13 +226,6 @@ public sealed partial class XenoLungeSystem : EntitySystem
         }
 
         ApplyLungeHitEffects(xeno.AsNullable(), args.Target, true);
-    }
-
-    private void OnXenoLungePreventCollision(Entity<XenoActiveLungeComponent> xeno, ref PreventCollideEvent args)
-    {
-        if (!TryComp(args.OtherEntity, out BarbedComponent? barbed) || !barbed.IsBarbed || HasComp<XenoComponent>(args.OtherEntity))
-            args.Cancelled = true;
-        return;
     }
 
     private void OnXenoLungeLand(Entity<XenoActiveLungeComponent> ent, ref LandEvent args)
@@ -268,7 +274,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
 
         if (!_xeno.CanAbilityAttackTarget(xeno, targetId) ||
             (_size.TryGetSize(targetId, out var size) && size >= RMCSizes.Big) ||
-            (TryComp<XenoComponent>(targetId, out var xenoComp) && xenoComp.Tier >= 2)) //Fails if big or tier 2 or more
+            (TryComp<XenoComponent>(targetId, out var xenoComp) && xenoComp.Tier >= 2))
         {
             return true;
         }
@@ -292,41 +298,51 @@ public sealed partial class XenoLungeSystem : EntitySystem
 
         if (_net.IsClient && predicted)
         {
-            var predictedEv = new XenoLungePredictedHitEvent(GetNetEntity(targetId), _rmcLagCompensation.GetLastRealTick(null));
+            var predictedEv = new XenoLungePredictedHitEvent(
+                GetNetEntity(targetId),
+                _rmcLagCompensation.GetLastRealTick(null));
+
             RaiseNetworkEvent(predictedEv);
+
             if (_timing.InPrediction && _timing.IsFirstTimePredicted)
-            {
                 RaisePredictiveEvent(predictedEv);
-            }
         }
 
         StopLunge(xeno);
 
         _transform.SetMapCoordinates(targetId, xeno.Comp.TargetCoordinates);
 
-        // Fixes lunges done when hugging a wall that would otherwise not move you
         var coordinates = _transform.GetMapCoordinates(xeno);
+
         if (xeno.Comp.TargetCoordinates.MapId == coordinates.MapId &&
             !xeno.Comp.TargetCoordinates.InRange(coordinates, 1.25f))
         {
             var distance = xeno.Comp.TargetCoordinates.Position - coordinates.Position;
             var length = distance.Length();
-            var newPosition = coordinates.Offset(((float) (length - 1.25) / length) * distance);
-            _transform.SetMapCoordinates(xeno, newPosition);
+
+            // ND edit
+            if (length > 0f)
+            {
+                var newPosition = coordinates.Offset(((length - 1.25f) / length) * distance);
+                _transform.SetMapCoordinates(xeno, newPosition);
+            }
         }
 
         xeno.Comp.AllowPullThroughBarbedBarricade = true;
         _pulling.TryStartPull(xeno, targetId);
         xeno.Comp.AllowPullThroughBarbedBarricade = false;
-        Dirty(xeno);
-        RemCompDeferred<XenoActiveLungeComponent>(xeno);
-        return true;
 
-        var player = IoCManager.Resolve<ISharedPlayerManager>().Sessions.Select(e => e.Ping).Order();
+        Dirty(xeno);
+
+        RemCompDeferred<XenoActiveLungeComponent>(xeno);
+
+        return true;
     }
+
     private void HandleBarbedBarricadeHit(Entity<XenoActiveLungeComponent> xeno, EntityUid barricade)
     {
-        if (xeno.Comp.LungeHasBeenBlockedByBarbedBarricade || xeno.Comp.DistanceBetweenBarbedBarricadeAndTarget < xeno.Comp.DistanceToBypassBarbedBarricade)
+        if (xeno.Comp.LungeHasBeenBlockedByBarbedBarricade ||
+            xeno.Comp.DistanceBetweenBarbedBarricadeAndTarget < xeno.Comp.DistanceToBypassBarbedBarricade)
             return;
 
         xeno.Comp.LungeHasBeenBlockedByBarbedBarricade = true;
@@ -334,6 +350,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
 
         var ev = new XenoLungeHitAttempt(xeno);
         RaiseLocalEvent(barricade, ref ev);
+
         StopLunge(xeno);
     }
 
@@ -367,7 +384,10 @@ public sealed partial class XenoLungeSystem : EntitySystem
 
         if (lunging.BarbedBarricadeStopPosition != null)
         {
-            QueueLocalEvent(new XenoLungeBarbedKnockbackEvent(args.Lunging, lunging.BarbedBarricadeStopPosition.Value));
+            QueueLocalEvent(new XenoLungeBarbedKnockbackEvent(
+                args.Lunging,
+                lunging.BarbedBarricadeStopPosition.Value));
+
             StopLunge(args.Lunging);
         }
         else
@@ -375,8 +395,12 @@ public sealed partial class XenoLungeSystem : EntitySystem
             StopLunge(args.Lunging);
         }
 
-        var selfMessage = Loc.GetString("rmc-obstacle-slam-self", ("object", Identity.Name(ent, EntityManager, args.Lunging)));
+        var selfMessage = Loc.GetString(
+            "rmc-obstacle-slam-self",
+            ("object", Identity.Name(ent, EntityManager, args.Lunging)));
+
         _popup.PopupClient(selfMessage, args.Lunging, args.Lunging, PopupType.MediumCaution);
+
         args.Cancelled = true;
     }
 
@@ -384,7 +408,13 @@ public sealed partial class XenoLungeSystem : EntitySystem
     {
         var coordinates = _transform.GetMapCoordinates(args.Lunging);
         var displacement = args.StopPosition.Position - coordinates.Position;
-        _throwing.TryThrow(args.Lunging, displacement, 30, animated: false, compensateFriction: true);
+
+        _throwing.TryThrow(
+            args.Lunging,
+            displacement,
+            30,
+            animated: false,
+            compensateFriction: true);
     }
 
     private void StopLunge(EntityUid lunging)
@@ -400,6 +430,7 @@ public sealed partial class XenoLungeSystem : EntitySystem
     {
         var time = _timing.CurTime;
         var stunnedQuery = EntityQueryEnumerator<XenoLungeStunnedComponent>();
+
         while (stunnedQuery.MoveNext(out var uid, out var stunned))
         {
             if (time < stunned.ExpireAt)
@@ -407,30 +438,6 @@ public sealed partial class XenoLungeSystem : EntitySystem
 
             RemCompDeferred<XenoLungeStunnedComponent>(uid);
         }
-
-        // var activeLungeQuery = EntityQueryEnumerator<XenoActiveLungeComponent>();
-        // while (activeLungeQuery.MoveNext(out var uid, out var comp))
-        // {
-        //     if (!TryComp(uid, out ThrownItemComponent? thrown))
-        //     {
-        //         RemCompDeferred<XenoActiveLungeComponent>(uid);
-        //         continue;
-        //     }
-        //
-        //     if (comp.Origin.MapId != comp.TargetCoordinates.MapId)
-        //     {
-        //         _thrownItem.StopThrow(uid, thrown);
-        //         continue;
-        //     }
-        //
-        //     var coords = _transform.GetMapCoordinates(uid);
-        //     var range = (comp.Origin.Position - comp.TargetCoordinates.Position).Length();
-        //     if (!comp.Origin.InRange(coords, range))
-        //     {
-        //         if (!_pulling.IsPulling(uid))
-        //             ApplyLungeHitEffects((uid, comp), comp.Target, true);
-        //     }
-        // }
     }
 }
 
