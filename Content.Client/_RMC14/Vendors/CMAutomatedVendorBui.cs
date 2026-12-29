@@ -102,7 +102,12 @@ public sealed partial class CMAutomatedVendorBui : BoundUserInterface
                         .Select(o => o.Default)
                         .ToList();
                     if (entity.TryGetComponent<SpriteComponent>("Sprite", out var entitySprites))
-                        uiEntry.Texture.Modulate = entitySprites.AllLayers.First().Color;
+                    {
+                        var firstLayer = entitySprites.AllLayers.FirstOrDefault();
+                    
+                        if (firstLayer is not null)
+                            uiEntry.Texture.Modulate = firstLayer.Color;
+                    }
 
                     uiEntry.Panel.Button.Label.Text = entry.Name?.Replace("\\n", "\n") ?? entity.Name;
 
