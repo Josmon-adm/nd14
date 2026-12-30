@@ -11,7 +11,7 @@ public sealed partial class XenoBuildMarkerComponent : Component
     public List<EntityUid> Marks = new();
 
     [DataField]
-    public int MaxMarks = 50;
+    public int MaxMarks = 500; /// ND14 Edit | Before 50
 
     [DataField]
     public float FillRange = 1.75f;

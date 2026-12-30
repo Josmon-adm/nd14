@@ -66,6 +66,9 @@
           - RMCAttachmentGyroscopicStabilizer
           - RMCAttachmentVerticalGrip
           - RMCAttachmentUnderbarrelExtinguisher
+# ND14 Edit
+          - RMCAttachmentMiniFlamethrower
+# ND14 Edit end
   - type: AttachableHolderVisuals
     offsets:
       rmc-aslot-barrel: 0.81, 0.06

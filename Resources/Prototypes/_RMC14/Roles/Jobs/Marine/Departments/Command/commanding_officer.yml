@@ -15,15 +15,17 @@
   - !type:TotalJobsTimeRequirement
     group: CMJobsEngineering
     time: 36000 # 10 hours
-  - !type:DepartmentTimeRequirement
-    department: CMMilitaryPolice
-    time: 108000 # 30 hours
-  - !type:RoleTimeRequirement
-    role: CMJobMilitaryWarden
-    time: 36000 # 10 hours, you need 5 to get CMP either way
-  - !type:RoleTimeRequirement
-    role: CMJobChiefMP
-    time: 36000 # 10 hours
+# ND14 edit, comment out
+#  - !type:DepartmentTimeRequirement
+#    department: CMMilitaryPolice
+#    time: 108000 # 30 hours
+#  - !type:RoleTimeRequirement
+#    role: CMJobMilitaryWarden
+#    time: 36000 # 10 hours, you need 5 to get CMP either way
+#  - !type:RoleTimeRequirement
+#    role: CMJobChiefMP
+#    time: 36000 # 10 hours
+# ND14 edit
   - !type:TotalJobsTimeRequirement
     group: CMJobsMedical
     time: 36000 # 10 hours
