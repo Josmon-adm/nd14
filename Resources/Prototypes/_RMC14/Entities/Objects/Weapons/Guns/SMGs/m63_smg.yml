@@ -100,6 +100,9 @@
           - RMCAttachmentGyroscopicStabilizer
           - RMCAttachmentLaserSight
           - RMCAttachmentVerticalGrip
+# ND14 Edit
+          - RMCAttachmentMiniFlamethrower
+# ND14 Edit end
   - type: AttachableHolderVisuals
     offsets:
       rmc-aslot-barrel: 0.71875, 0.03125

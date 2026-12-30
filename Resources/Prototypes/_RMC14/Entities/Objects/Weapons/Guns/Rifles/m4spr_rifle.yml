@@ -99,7 +99,10 @@
           - RMCAttachmentLaserSight
           - RMCAttachmentVerticalGrip
           - RMCAttachmentUnderbarrelExtinguisher
-          - RMCAttachmentMiniFlamethrower # ND14 Edit
+# ND14 Edit
+          - RMCAttachmentMiniFlamethrower
+          - RMCAttachmentU7UnderbarrelShotgun
+# ND14 Edit end
   - type: AttachableHolderVisuals
     offsets:
       rmc-aslot-barrel: 1.12, 0.0
