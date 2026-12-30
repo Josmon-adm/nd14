@@ -38,7 +38,7 @@
     damageContainer: Inorganic
     damageModifierSet: CMBarricade
   - type: DirectionalAttackBlocker
-  - type: ProjectileCover
+#  - type: ProjectileCover ND14 edit
   - type: RMCLeapProtection
     inherentStunDuration: 4
     fullProtection: true
