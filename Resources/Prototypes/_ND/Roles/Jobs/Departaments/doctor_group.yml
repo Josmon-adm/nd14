@@ -1,0 +1,10 @@
+﻿- type: entity
+  id: ND14JobsDoctor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: JobGroup
+    name: nd14-role-timer-doctor-roles
+    color: "#008160"
+    jobs:
+    - CMDoctor
+    - RMCFieldDoctor

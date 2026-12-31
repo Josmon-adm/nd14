@@ -9,9 +9,14 @@
   - !type:TotalJobsTimeRequirement
     group: CMJobsMedical
     time: 36000 # 10 hours
-  - !type:RoleTimeRequirement
-    role: CMJobDoctor
+# ND14 edit
+  - !type:TotalJobsTimeRequirement
+    group: ND14JobsDoctor
     time: 18000 # 5 hours
+#  - !type:RoleTimeRequirement
+#    role: CMJobDoctor
+#    time: 18000 # 5 hours
+# ND14 edit end
   ranks:
     RMCRankFirstLT:
     - !type:RoleTimeRequirement
