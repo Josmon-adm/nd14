@@ -29,6 +29,9 @@
     - CMDoctor
     - CMNurse
     - CMResearcher
+# ND14 edit
+    - RMCFieldDoctor
+# ND14 edit end
 
 - type: entity
   id: CMJobsEngineering

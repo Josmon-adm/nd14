@@ -205,3 +205,50 @@
       - id: RMCWebbingBlackSmall
       - id: RMCWebbingDropPouch
       - id: RMCWebbingDropPouchBlack
+# ND14 edit
+    - name: Field doctor weapon
+      jobs:
+      - RMCFieldDoctor
+      choices: { ND14FDWeapon: 1 }
+      entries:
+      - id: RMCGunCasePistolSmart
+        recommended: true
+      - id: RMCGunCasePistolMK80
+      - id: RMCGunCasePistolM1911
+      - id: RMCD18Case
+      - id: RMCGunCasePistolM77
+      - id: RMCGunCasePistolM44
+      - id: RMCGunCasePistolM1984
+      - id: RMCGunCasePistolHG45Aguila
+    - name: Field doctor gear
+      jobs:
+      - RMCFieldDoctor
+      entries:
+      - id: CMCrowbar
+        amount: 2
+      - id: RMCFlashlight # Combat Flashlight
+        amount: 2
+      - id: RMCBoxFlashlights
+        amount: 1
+      - id: RMCBoxPackFlare
+        amount: 1
+      - id: CMPackFlare
+        amount: 4
+      - id: CMFireExtinguisher
+        amount: 1
+      - id: CMFireExtinguisherPortable
+        amount: 3
+      - id: RMCBinoculars
+        amount: 1
+      - id: RMCPowerCellCrap
+        amount: 2
+      - id: RMCPouchFlareFilled
+        name: Flare Pouch (Full)
+        amount: 2
+      - id: RMCPouchMagazinePistolLarge
+        amount: 1
+      - id: RMCPouchPistol
+        amount: 1
+      - id: RMCPouchSling
+        amount: 1
+# ND14 edit end

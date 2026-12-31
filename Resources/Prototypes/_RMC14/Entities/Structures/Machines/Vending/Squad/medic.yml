@@ -21,17 +21,22 @@
       - id: CMVendorBundleSquadMedicalEssentials
     - name: Field Supplies
       entries:
+# ND14 edit
       - id: CMBurnKit10
-        points: 2
+#        points: 2
         recommended: true
+        amount: 5 #ND14
       - id: CMTraumaKit10
-        points: 2
+#        points: 2
         recommended: true
+        amount: 5
     #    CMMedicalSplints: 1P
 #        recommended: true
       - id: CMBloodPackFull # TODO RMC14 O-
         name: blood bag (O-)
-        points: 4
+#        points: 4
+        amount: 2
+# ND14 edit end
     - name: Firstaid Kits
       entries:
       - id: CMAdvFirstAidKitFilled
@@ -49,41 +54,56 @@
         points: 6
     - name: Pill Bottles
       entries:
+# ND14 edit
       - id: CMPillCanisterBicaridine
-        points: 5
+#        points: 5
         recommended: true
+        amount: 2
       - id: CMPillCanisterDexalin
-        points: 5
+#        points: 5
+        amount: 2
       - id: CMPillCanisterDylovene
-        points: 5
+#        points: 5
+        amount: 2
       - id: CMPillCanisterInaprovaline
-        points: 5
+#        points: 5
+        amount: 2
       - id: CMPillCanisterKelotane
-        points: 5
+#        points: 5
         recommended: true
+        amount: 10
 #      - id: CMPillCanisterPeridaxon
 #        points: 5
 #      - id: CMPillCanisterTramadol
 #        points: 5
 #        recommended: true
+# ND14 edit end
     - name: Autoinjectors
       entries:
+# ND14 edit
       - id: CMBicaridineAutoInjector
-        points: 1
+#        points: 1
+        amount: 5
       - id: CMDexalinPlusAutoInjector
-        points: 1
+#        points: 1
+        amount: 5
       - id: CMEpinephrineAutoInjector
-        points: 2
+#        points: 2
+        amount: 3
       - id: CMInaprovalineAutoInjector
-        points: 1
+#        points: 1
+        amount: 5
       - id: CMKelotaneAutoInjector
-        points: 1
+#        points: 1
+        amount: 5
 #      - id: CMAutoinjectorOxycodone
 #        points: 2
 #      - id: CMAutoinjectorTramadol
 #        points: 1
       - id: CMTricordrazineAutoInjector
-        points: 1
+#        points: 1
+        amount: 5
+# ND14 edit end
     - name: Medical Utilities
       entries:
       - id: CMMiniTank

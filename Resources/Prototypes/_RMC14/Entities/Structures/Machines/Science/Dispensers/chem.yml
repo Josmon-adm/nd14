@@ -258,6 +258,10 @@
       # TODO RMC-14 Tramadol
       # TODO RMC-14 Oxycodone
       - CMTricordrazine
+# ND14 edit
+      - CMMeralyne
+      - CMDermaline
+# ND14 edit end
 
 - type: entity
   parent: RMCChemDispenserCorpsmanBase
