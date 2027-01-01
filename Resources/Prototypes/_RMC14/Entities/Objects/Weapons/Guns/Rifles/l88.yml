@@ -243,8 +243,10 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleL88
-  name: L88 magazine (10x24mm)
-  description: "A magazine of 10x24mm rounds for use in L88 pattern rifles."
+# ND14 edit
+  name: L88 magazine (9mm)
+  description: "A magazine of 9mm rounds for use in L88 pattern rifles."
+# ND14 edit end
   components:
   - type: Tag
     tags:
@@ -254,8 +256,10 @@
     mayTransfer: True
     whitelist:
       tags:
-      - CMCartridgeRifle10x24mm
-    proto: CMCartridgeRifle10x24mm
+# ND14 edit
+      - CMCartridgePistol9mm
+    proto: CMCartridgePistol9mm
+# ND14 edit end
     capacity: 30
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/l88.rsi
@@ -271,8 +275,10 @@
 - type: entity
   parent: RMCMagazineRifleL88
   id: RMCMagazineRifleL88AP
-  name: L88 AP magazine (10x24mm)
-  description: "A magazine of armor-piercing 10x24mm rounds for use in L88 pattern rifles."
+# ND14 edit
+  name: L88 AP magazine (.45 ACP)
+  description: "A magazine of armor-piercing .45 ACP rounds for use in L88 pattern rifles."
+# ND14 edit end
   suffix: AP
   components:
   - type: Tag
@@ -282,8 +288,10 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-      - CMCartridgeRifle10x24mmAP
-    proto: CMCartridgeRifle10x24mmAP
+# ND14 edit end
+      - CMCartridgePistolMK45
+    proto: CMCartridgePistolMK45
+# ND14 edit end
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Magazines/l88.rsi
     layers:

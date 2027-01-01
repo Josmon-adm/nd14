@@ -28,9 +28,10 @@ public sealed partial class RMCChemicalDispenserComponent : Component
     public ProtoId<ReagentPrototype>[] Reagents =
     [
         "RMCAluminum", "RMCCarbon", "RMCChlorine", "RMCCopper", "RMCEthanol", "RMCFluorine",
-        "RMCHydrogen", "RMCIron", "RMCLithium", "RMCMercury", "RMCNitrogen", "Nutriment", "RMCOxygen",
+        "RMCHydrogen", "RMCIron", "RMCLithium", "RMCMercury", "RMCNitrogen", "RMCOxygen",
         "RMCPhosphorus", "RMCPotassium", "RMCRadium", "RMCSilicon", "RMCSodium", "RMCSugar",
-        "RMCSulfur", "RMCSulphuricAcid", "Water",
+        "RMCSulfur", "RMCSulphuricAcid", "Water", // ND14 edit: Nutriment moved to the end of the list.
+        "Nutriment",
     ];
 
     [DataField, AutoNetworkedField]
