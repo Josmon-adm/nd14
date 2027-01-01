@@ -75,8 +75,8 @@
   - type: DeleteOnExplosion
   - type: Tool
     qualities:
-    - FenceCutting
 # ND14 edit
+#    - FenceCutting
     - Cutting
 # ND14 edit end
     speedModifier: 0.8
