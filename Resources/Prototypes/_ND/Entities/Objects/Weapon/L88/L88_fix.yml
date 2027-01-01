@@ -1,0 +1,43 @@
+# AP
+- type: entity
+  parent: CMCartridgeRifle10x24mm
+  id: NDCartridgeRifle10x24mmAPTWE
+  name: TWE AP cartridge (10x24mm)
+  suffix: ND14, fix
+  description: An armor piercing 10x24mm TWE cartridge. Fits in 10x24mm AP TWE magazines.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - NDCartridgeRifle10x24mmAPTWE
+  - type: CartridgeAmmo
+    proto: NDBulletRifle10x24mmAPTWE
+
+- type: entity
+  parent: BulletRifle10x24mmAP
+  id: NDBulletRifle10x24mmAPTWE
+
+- type: Tag
+  id: NDCartridgeRifle10x24mmAPTWE
+
+# BASE
+- type: entity
+  parent: CMBaseCartridgeRifle
+  id: NDCartridgeRifle10x24mmTWE
+  name: TWE cartridge (10x24mm)
+  suffix: ND14, fix
+  description: A 10x24mm TWE cartridge. Fits in 10x24mm TWE magazines.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - NDCartridgeRifle10x24mmTWE
+  - type: CartridgeAmmo
+    proto: NDBulletRifle10x24mmTWE
+
+- type: entity
+  parent: BulletRifle10x24mm
+  id: NDBulletRifle10x24mmTWE
+
+- type: Tag
+  id: NDCartridgeRifle10x24mmTWE
