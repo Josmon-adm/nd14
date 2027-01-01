@@ -7,4 +7,10 @@ public sealed partial class CancelUseWithCloakComponent : Component
 {
     [DataField]
     public string CancelMessage = "rmc-cloak-attempt-prime";
+
+    /// <summary>
+    /// Whether using this item is blocked while the user is cloaked or during the uncloaking weapon lock.
+    /// </summary>
+    [DataField]
+    public bool CancelUse = true;
 }
