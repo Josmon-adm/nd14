@@ -11,6 +11,9 @@ public sealed partial class ItemCamouflageComponent : Component
     public Dictionary<CamouflageType, ResPath>? CamouflageVariations;
 
     [DataField, AutoNetworkedField]
+    public CamouflageType CurrentCamouflage = CamouflageType.Jungle;
+
+    [DataField, AutoNetworkedField]
     public Dictionary<CamouflageType, string>? States;
 
     [DataField, AutoNetworkedField]
@@ -29,7 +32,7 @@ public sealed partial class ItemCamouflageComponent : Component
 [Serializable, NetSerializable]
 public enum CamouflageType : byte
 {
-    Jungle = 1, //default
+    Jungle = 1, // default
     Desert = 2,
     Snow = 3,
     Classic = 4,

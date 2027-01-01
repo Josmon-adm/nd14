@@ -1,0 +1,12 @@
+- type: entity
+  id: NDPaintCan
+  parent: BaseItem
+  name: paint can
+  description: "A spray can designed for painting weapons, armor, uniforms, and many other things in different colors. How a single can can hold several colors is a good question."
+  components:
+  - type: Sprite
+    sprite: _ND/Objects/Tools/paint_can.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: CamouflageApplicator

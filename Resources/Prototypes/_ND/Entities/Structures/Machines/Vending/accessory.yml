@@ -18,6 +18,11 @@
     - "CMAccessMarinePrep"
     hackable: true
     sections:
+    - name: Баллончик
+      choices: { NDPaintCan: 1 }
+      entries:
+      - id: NDPaintCan
+        recommended: true
     - name: Аксессуары
       choices: { RMCAccessory: 1 }
       entries:
@@ -175,7 +180,7 @@
       - id: RMCVisorPilotRed
       - id: RMCVisorPilotYellow
     - name: Украшения для шлема
-      choices: { RMCHelmetGarb: 5 }
+      choices: { RMCHelmetAccessories: 5 }
       entries:
       - id: RMCHelmetGarbPestSpray
       - id: RMCHelmetGarbNightVision
