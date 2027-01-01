@@ -118,6 +118,15 @@
   - type: RMCMesonsNonviewable
   - type: EntityStorageCloseOnMapInit
   - type: RMCEntityStorageLineBlockable
+# ND start edit
+  - type: Buckle
+    size: 100
+    dontCollide: true
+    clickUnbuckle: false
+  - type: Tag
+    tags:
+    - RollerbedCargo
+# ND end edit
 
 - type: entity
   parent: RMCCrateBase
@@ -1019,3 +1028,8 @@
       - id: RMCOrbitalCannonFuel
       - id: RMCOrbitalCannonFuel
       - id: RMCOrbitalCannonFuel
+
+# ND start edit
+- type: Tag
+  id: RollerbedCargo
+# ND end edit

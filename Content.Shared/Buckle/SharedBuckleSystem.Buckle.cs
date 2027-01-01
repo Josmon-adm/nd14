@@ -12,6 +12,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Movement.Events;
+using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Popups;
 using Content.Shared.Pulling.Events;
@@ -152,6 +153,27 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
+        // Cargo on a cargo strap must keep its attachment point even when other
+        // physics bodies collide with it. MoveEvent is raised after physics applies
+        // the solved transform, so restore the local buckle position here instead
+        // of unbuckling the crate or allowing it to drift away from the rollerbed.
+        if (HasComp<CargoStrapComponent>(strapUid))
+        {
+            var bucklePosition = strapComp.BuckleOffset + _rmcBuckle.GetOffset(buckle.Owner);
+            if ((xform.LocalPosition - bucklePosition).LengthSquared() > 1e-5)
+            {
+                var buckleCoordinates = new EntityCoordinates(strapUid, bucklePosition);
+                _transform.SetCoordinates(buckle, xform, buckleCoordinates, rotation: Angle.Zero);
+
+                // Clear the impulse that moved the crate so it does not keep drifting
+                // away from the strap on subsequent physics steps.
+                if (TryComp<PhysicsComponent>(buckle, out var cargoPhysics))
+                    _physics.ResetDynamics(buckle, cargoPhysics);
+            }
+
+            return;
+        }
+
         // RMC14
         var delta = (xform.LocalPosition - strapComp.BuckleOffset - _rmcBuckle.GetOffset(buckle.Owner)).LengthSquared();
         if (delta > 1e-5)
@@ -168,12 +190,34 @@ public abstract partial class SharedBuckleSystem
 
     private void OnBucklePreventCollide(EntityUid uid, BuckleComponent component, ref PreventCollideEvent args)
     {
-        if (args.OtherEntity == component.BuckledTo && component.DontCollide)
+        // Cargo attached to a cargo strap must never collide with its own rollerbed.
+        // Other collisions stay enabled so the crate can still hit walls and objects.
+        var cargoOnCargoStrap = component.BuckledTo is { } strapUid &&
+                                HasComp<CargoStrapComponent>(strapUid);
+
+        // The normal pulling system disables collision only between the puller and
+        // the entity being pulled. A cargo crate is a separate physics body parented
+        // to the rollerbed, so mirror that rule for the crate while its rollerbed is
+        // being pulled. Do not ignore collisions with any other entity.
+        if (cargoOnCargoStrap &&
+            component.BuckledTo is { } cargoStrapUid &&
+            TryComp<PullableComponent>(cargoStrapUid, out var cargoStrapPullable) &&
+            cargoStrapPullable.Puller == args.OtherEntity)
+        {
             args.Cancelled = true;
-        //RMC14
-        if (component.Buckled && _tags.HasTag(args.OtherEntity, WallTag))
+            return;
+        }
+
+        if (args.OtherEntity == component.BuckledTo &&
+            (component.DontCollide || cargoOnCargoStrap))
+        {
             args.Cancelled = true;
-        //RMC14
+            return;
+        }
+
+        // RMC14: ordinary buckled entities ignore walls, but cargo on rollerbeds does not.
+        if (component.Buckled && !cargoOnCargoStrap && _tags.HasTag(args.OtherEntity, WallTag))
+            args.Cancelled = true;
     }
 
     private void OnBuckleDownAttempt(EntityUid uid, BuckleComponent component, DownAttemptEvent args)
@@ -420,6 +464,9 @@ public abstract partial class SharedBuckleSystem
         var coords = new EntityCoordinates(strap, strap.Comp.BuckleOffset + _rmcBuckle.GetOffset(buckle.Owner));
         _transform.SetCoordinates(buckle, xform, coords, rotation: Angle.Zero);
 
+        // Use the normal buckle relay. Do not add a second WeldJoint between entities
+        // that are already parented through Transform; it transfers collision impulses
+        // back into the rollerbed and can make the whole assembly jitter.
         _joints.SetRelay(buckle, strap);
 
         switch (strap.Comp.Position)
@@ -440,6 +487,15 @@ public abstract partial class SharedBuckleSystem
 
         if (TryComp<PhysicsComponent>(buckle, out var physics))
             _physics.ResetDynamics(buckle, physics);
+
+        // Buckling can happen while the crate already has a cached contact with the
+        // rollerbed. Rebuild contacts only after ResetDynamics and after the normal
+        // buckle collision filter is in place.
+        if (HasComp<CargoStrapComponent>(strap.Owner))
+        {
+            _physics.RegenerateContacts((buckle.Owner, (PhysicsComponent?) null));
+            _physics.RegenerateContacts((strap.Owner, (PhysicsComponent?) null));
+        }
 
         DebugTools.AssertEqual(xform.ParentUid, strap.Owner);
     }

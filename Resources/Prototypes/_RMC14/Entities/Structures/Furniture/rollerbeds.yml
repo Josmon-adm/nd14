@@ -76,8 +76,22 @@
     quickEquip: false
     slots:
     - suitstorage
+# ND start edit
+  - type: CargoStrap
   - type: Strap
+    position: None
     modifyBuckleDrawDepth: false
+    buckleOffset: "0,0.15"
+    buckleOnInteractHand: false
+    buckleDoafterTime: 0.4
+    size: 100
+    whitelist:
+      requireAll: false
+      components:
+      - MobState
+      tags:
+      - RollerbedCargo
+# ND end edit
   - type: Foldable
     fitIntoEntityStorage: true
   - type: RMCStrapNoDrawDepthChange

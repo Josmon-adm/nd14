@@ -20,6 +20,10 @@ public abstract partial class SharedBuckleSystem
 
         SubscribeLocalEvent<BuckleComponent, InteractHandEvent>(OnBuckleInteractHand, before: [typeof(InteractionPopupSystem)]);
         SubscribeLocalEvent<BuckleComponent, GetVerbsEvent<InteractionVerb>>(AddUnbuckleVerb);
+
+        // ND Cargo Strap
+        SubscribeLocalEvent<CargoStrapComponent, DragDropDraggedEvent>(OnCargoStrapDragged);
+        SubscribeLocalEvent<BuckleComponent, CanDropTargetEvent>(OnCargoStrapCanDropTarget);
     }
 
     private void OnCanDropTarget(EntityUid uid, StrapComponent component, ref CanDropTargetEvent args)

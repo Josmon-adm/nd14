@@ -12,6 +12,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared.Buckle.Components;
+using Content.Shared.DragDrop;
 
 namespace Content.Shared.Buckle;
 
@@ -36,6 +38,80 @@ public abstract partial class SharedBuckleSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedRotationVisualsSystem _rotationVisuals = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+
+// ND start edit
+private void OnCargoStrapCanDropTarget(
+    EntityUid uid,
+    BuckleComponent component,
+    ref CanDropTargetEvent args)
+{
+    if (!HasComp<CargoStrapComponent>(args.Dragged) ||
+        !TryComp<StrapComponent>(args.Dragged, out var strap))
+        return;
+
+    args.CanDrop =
+        StrapCanDragDropOn(
+            args.Dragged,
+            args.User,
+            args.Dragged,
+            uid,
+            strap,
+            component)
+        && !_whitelistSystem.IsWhitelistFail(strap.Whitelist, uid)
+        && !_whitelistSystem.IsBlacklistPass(strap.Blacklist, uid)
+        && StrapHasSpace(args.Dragged, component, strap);
+
+    args.Handled = true;
+}
+
+private void OnCargoStrapDragged(
+    EntityUid uid,
+    CargoStrapComponent component,
+    ref DragDropDraggedEvent args)
+{
+    if (!TryComp<StrapComponent>(uid, out var strap) ||
+        !TryComp(args.Target, out BuckleComponent? buckle))
+        return;
+
+    // Проверяем дистанцию и возможность взаимодействия.
+    if (!StrapCanDragDropOn(
+        uid,
+        args.User,
+        uid,
+        args.Target,
+        strap,
+        buckle))
+        return;
+
+    // Проверяем возможность пристегнуть ящик.
+    if (!CanBuckle(args.Target, args.User, uid, true, out _, buckle))
+        return;
+
+    var delay = strap.BuckleDoafterTime;
+
+    if (buckle.BuckleDelay != null)
+        delay = buckle.BuckleDelay.Value;
+
+    var doAfterArgs = new DoAfterArgs(
+        EntityManager,
+        args.User,
+        delay,
+        new BuckleDoAfterEvent(),
+        args.Target,
+        args.Target,
+        uid)
+    {
+        BreakOnMove = true,
+        BreakOnDamage = true,
+        AttemptFrequency = AttemptFrequency.EveryTick
+    };
+
+    _doAfter.TryStartDoAfter(doAfterArgs);
+
+    // Не даём DragDropSystem обрабатывать drop повторно.
+    args.Handled = true;
+}
+// ND end edit
 
     /// <inheritdoc/>
     public override void Initialize()
