@@ -1,4 +1,4 @@
 ent-ND14JobsDoctor = { "" }
     .desc = { "" }
 
-nd14-role-timer-doctor-roles = любые медицинские роли
+nd14-role-timer-doctor-roles = роли докторов

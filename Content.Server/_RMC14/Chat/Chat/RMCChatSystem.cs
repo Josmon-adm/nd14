@@ -83,7 +83,12 @@ public sealed partial class RMCChatSystem : SharedRMCChatSystem
             if (_ghostQuery.HasComp(sessionEntity))
                 continue;
 
-            // If it's an IC message (speech, whispering, emotes, etc.), check if `ent` and `sessionEntity`'s language components allow them to communicate.
+            /// ND14 edit | Xenos and marines can talk via emotes
+            // Ordinary speech and non-IC channels remain language/faction filtered.
+            if ((args.Channel & ChatChannel.Emotes) != 0)
+                continue;
+
+            /// ND14 edit end
             if ((args.Channel & ChatChannel.IC) != 0)
             {
                 if (!_language.CanSeeICMessage(sessionEntity, ent.AsNullable()))

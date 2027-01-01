@@ -1209,7 +1209,9 @@
   - type: ComponentToggler
     components:
     - type: EyeProtection
-    - type: WeldingVision
+# ND14 edit 
+#    - type: WeldingVision
+# ND14 edit end
   - type: RMCItemToggleClothingVisuals
   - type: GenericVisualizer
     visuals:
