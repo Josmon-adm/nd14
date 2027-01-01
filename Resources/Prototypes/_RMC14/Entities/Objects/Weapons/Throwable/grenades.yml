@@ -140,6 +140,9 @@
     whitelist:
       components:
       - Xeno
+# ND edit
+  - type: CancelUseWithCloak
+    cancelUse: false
 
 - type: entity
   parent: Smoke

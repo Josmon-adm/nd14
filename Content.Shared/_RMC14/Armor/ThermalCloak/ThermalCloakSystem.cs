@@ -239,7 +239,7 @@ public sealed partial class ThermalCloakSystem : EntitySystem
 
     private void OnTimerUse(Entity<CancelUseWithCloakComponent> ent, ref UseInHandEvent args)
     {
-        if (args.Handled || !TryComp<EntityTurnInvisibleComponent>(args.User, out var comp))
+        if (!ent.Comp.CancelUse || args.Handled || !TryComp<EntityTurnInvisibleComponent>(args.User, out var comp))
             return;
 
         if (comp.RestrictWeapons && comp.Enabled || comp.UncloakTime + comp.UncloakWeaponLock > _timing.CurTime)
