@@ -591,8 +591,8 @@
   - type: RMCArmorSpeedTier
     speedTier: light
   - type: ClothingSpeedModifier # light armor speed
-    walkModifier: .725
-    sprintModifier: .725
+    walkModifier: 0.78 # ND edit
+    sprintModifier: 0.78 # ND edit
   - type: CMArmor
     melee: 25
   - type: Tag
