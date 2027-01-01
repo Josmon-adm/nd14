@@ -1211,8 +1211,6 @@
     - type: EyeProtection
 # ND14 edit 
 #    - type: WeldingVision
-  - type: WeldingVision
-    superior: true
 # ND14 edit end
   - type: RMCItemToggleClothingVisuals
   - type: GenericVisualizer
