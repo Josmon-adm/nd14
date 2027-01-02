@@ -30,7 +30,7 @@
         layer:
         - TableLayer
         - BarricadeImpassable
-        - BulletImpassable
+#        - BulletImpassable ND14 edit
   - type: RotationDrawDepth
     southDrawDepth: OverMobs
   - type: Barricade
