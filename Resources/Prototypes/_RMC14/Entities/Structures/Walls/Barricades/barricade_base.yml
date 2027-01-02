@@ -30,7 +30,7 @@
         layer:
         - TableLayer
         - BarricadeImpassable
-#        - BulletImpassable ND14 edit
+#        - BulletImpassable # ND14 edit
   - type: RotationDrawDepth
     southDrawDepth: OverMobs
   - type: Barricade
@@ -38,7 +38,7 @@
     damageContainer: Inorganic
     damageModifierSet: CMBarricade
   - type: DirectionalAttackBlocker
-#  - type: ProjectileCover ND14 edit
+#  - type: ProjectileCover # ND14 edit
   - type: RMCLeapProtection
     inherentStunDuration: 4
     fullProtection: true
